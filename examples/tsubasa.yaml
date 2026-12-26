@@ -1,0 +1,17 @@
+# Minimal local smoke test. Replace server and password before use.
+socks-port: 1080
+allow-lan: false
+mode: rule
+proxies:
+  - name: Tsubasa-Demo
+    type: tsubasa
+    server: vpn.example.com
+    port: 15300
+    password: "REPLACE_WITH_A_PRIVATE_RANDOM_PASSWORD"
+    paths: 4
+    mtu: 1452
+    fec: true
+    obfs: true
+    udp: true
+rules:
+  - MATCH,Tsubasa-Demo

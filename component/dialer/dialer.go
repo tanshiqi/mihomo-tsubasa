@@ -192,12 +192,20 @@ func dialContext(ctx context.Context, network string, destination netip.Addr, po
 }
 
 func ICMPControl(destination netip.Addr) func(network, address string, conn syscall.RawConn) error {
+	return OutboundSocketControl(destination, "", 0)
+}
+
+// OutboundSocketControl applies Mihomo's socket policy to transports that create their own sockets.
+func OutboundSocketControl(destination netip.Addr, iface string, mark int) func(network, address string, conn syscall.RawConn) error {
 	return func(network, address string, conn syscall.RawConn) error {
 		if DefaultSocketHook != nil {
 			return DefaultSocketHook(network, address, conn)
 		}
 		dialer := &net.Dialer{}
-		interfaceName := DefaultInterface.Load()
+		interfaceName := iface
+		if interfaceName == "" {
+			interfaceName = DefaultInterface.Load()
+		}
 		if interfaceName == "" {
 			if finder := DefaultInterfaceFinder.Load(); finder != nil {
 				interfaceName = finder.FindInterfaceName(destination)
@@ -208,7 +216,10 @@ func ICMPControl(destination netip.Addr) func(network, address string, conn sysc
 				return err
 			}
 		}
-		routingMark := int(DefaultRoutingMark.Load())
+		routingMark := mark
+		if routingMark == 0 {
+			routingMark = int(DefaultRoutingMark.Load())
+		}
 		if routingMark != 0 {
 			bindMarkToDialer(routingMark, dialer, network, destination)
 		}
