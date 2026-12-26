@@ -2,7 +2,7 @@
 
 这个分支基于 [Mihomo v1.19.36](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36)，新增原生 `type: tsubasa` 出站。支持 TCP Streams、UDP 数据报和多路径传输，客户端无需额外启动 Yamabiko。
 
-[构建与使用说明](TSUBASA.md) · [示例配置](examples/tsubasa.yaml) · [Tsubasa 项目](https://github.com/AFK-in-RL/tsubasa)
+[构建与使用说明](TSUBASA.md) · [自动发布](TSUBASA.md#github-actions-发布) · [示例配置](examples/tsubasa.yaml) · [Tsubasa 项目](https://github.com/AFK-in-RL/tsubasa)
 
 本仓库仅提供源码。Tsubasa 依赖使用 PolyForm Noncommercial 1.0.0 许可，请先阅读[许可说明](TSUBASA.md#许可)。下方是上游 Mihomo 的说明与下载链接，上游发行包不包含本分支的改动。
 
