@@ -14,25 +14,6 @@ go test -race -tags with_gvisor ./adapter ./adapter/outbound ./component/dialer 
 
 产物在 `bin/mihomo-tsubasa-linux-arm64`。脚本启用 `with_gvisor` 并关闭 CGO。用目标机器的 `-v` 检查版本，使用 `-t -d 测试目录` 验证目录中的 config.yaml。官方内核不识别此出站，更新内核前需保留相应分支和配置备份。
 
-## GitHub Actions 发布
-
-工作流见 [Tsubasa release](.github/workflows/tsubasa-release.yml)。在 Actions 页面选择分支并手动运行时，仅测试和编译。推送形如 `tsubasa-1.19.36-r1` 的标签时会创建 Release，内核版本为 `v1.19.36-tsubasa.1`。同一上游版本的下一次发布递增 r 后的数字。不要用上游的 `v*` 标签，否则会触发原项目的工作流。
-
-```sh
-git tag tsubasa-1.19.36-r2
-git push origin refs/tags/tsubasa-1.19.36-r2
-```
-
-公开仓库的 Release 包含源码、示例配置和 SHA-256 校验文件。个人私有仓库在收到相同标签后会独立编译，生成 Linux ARM64 和 macOS ARM64 两个压缩包。两个仓库互不读取，工作流使用各自的 GitHub 令牌。只向公开仓库推送标签时不会触发私有仓库的工作流。
-
-本地也可以在仓库根目录生成相同格式的安装包。需要 Go、tar 和 shasum。macOS 版本未经过 Apple Developer ID 签名或公证。
-
-```sh
-VERSION=v1.19.36-tsubasa.1 ./scripts/package-tsubasa.sh
-cd bin/release
-shasum -a 256 -c SHA256SUMS-v1.19.36-tsubasa.1
-```
-
 ## 配置
 
 [最小配置](examples/tsubasa.yaml) 仅用于独立测试。将示例的服务器和密码换成实际值。接入现有 Nikki 时只合并 proxies 下的节点，保留原有监听、规则和 Snell 节点。不要把示例的 MATCH 覆盖到现有配置。测试文件含密码时仅允许服务用户读取。
