@@ -1,9 +1,10 @@
 module github.com/metacubex/mihomo
 
-go 1.27.3
+go 1.27.5
 
 // lastest version compatible with golang1.20
 require (
+	github.com/AFK-in-RL/tsubasa v1.312.25
 	github.com/bahlo/generic-list-go v0.2.0
 	github.com/coreos/go-iptables v0.8.0
 	github.com/dlclark/regexp2 v1.12.0
@@ -79,7 +80,6 @@ require (
 )
 
 require (
-	github.com/AFK-in-RL/tsubasa v1.310.35-0.20261224131032-d6cf4c093d4a
 	github.com/RyuaNerin/go-krypto v1.3.0 // indirect
 	github.com/Yawning/aez v0.0.0-20211027044916-e49e68abd344 // indirect
 	github.com/a8m/envsubst v1.4.2 // indirect
